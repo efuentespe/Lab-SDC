@@ -1,0 +1,24 @@
+# En cada push: pruebas automáticas + entrenamiento + quality gate.
+# Si el mejor modelo no pasa el gate, el pipeline falla y nada llega a producción.
+name: ci-mlops
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  probar-y-entrenar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Pruebas automáticas
+        run: make test
+      - name: Entrenar + quality gate
+        run: make paso2

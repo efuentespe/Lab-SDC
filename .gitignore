@@ -1,0 +1,8 @@
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+mlflow.db
+mlruns/
+data/
+reportes/
+*.pkl
